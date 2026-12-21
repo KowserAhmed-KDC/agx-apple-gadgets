@@ -635,13 +635,19 @@ var navLock=false,lastWheel=0,settleT;
 function navEls(){return [].slice.call(document.querySelectorAll('.hero,.slide,.src'))}
 function navTops(){var els=navEls(),mx=document.documentElement.scrollHeight-innerHeight;return els.map(function(el){return Math.min(mx,Math.max(0,Math.round(el.getBoundingClientRect().top+scrollY)))})}
 function navCur(tops){var y=scrollY,bi=0,bd=1e9;tops.forEach(function(t,i){var d=Math.abs(t-y);if(d<bd){bd=d;bi=i}});return bi}
-function navGo(dir){var tops=navTops(),i=navCur(tops),n=Math.max(0,Math.min(tops.length-1,i+dir));if(n===i)return;navLock=true;scrollTo({top:tops[n],behavior:'smooth'});setTimeout(function(){navLock=false},750)}
+function navGo(dir){var tops=navTops(),i=navCur(tops),n=Math.max(0,Math.min(tops.length-1,i+dir));if(n===i)return;navLock=true;scrollTo({top:tops[n],behavior:'smooth'});setTimeout(function(){navLock=false;wAcc=0},800)}
+var wAcc=0,wLastT=0,wLastAbs=0;
 addEventListener('wheel',function(e){
  if(!slideMQ.matches||e.ctrlKey)return;
- e.preventDefault();var now=Date.now(),gap=now-lastWheel;lastWheel=now;
- if(navLock||gap<70||Math.abs(e.deltaY)<3)return;
- var dir=e.deltaY>0?1:-1,tops=navTops(),el=navEls()[navCur(tops)];
- if(el&&el.classList.contains('slide')&&el.scrollHeight>el.clientHeight+2){var atEnd=el.scrollTop+el.clientHeight>=el.scrollHeight-2,atTop=el.scrollTop<=0;if((dir>0&&!atEnd)||(dir<0&&!atTop)){el.scrollTop+=e.deltaY;return}}
+ e.preventDefault();var now=Date.now(),gap=now-wLastT,ad=Math.abs(e.deltaY);wLastT=now;
+ if(gap>150)wAcc=0;
+ var inertia=gap<120&&ad<=wLastAbs;wLastAbs=ad;
+ if(navLock){wAcc=0;return}
+ if(inertia){return}
+ wAcc+=e.deltaY;if(Math.abs(wAcc)<20)return;
+ var dir=wAcc>0?1:-1;wAcc=0;
+ var tops=navTops(),el=navEls()[navCur(tops)];
+ if(el&&el.classList.contains('slide')&&el.scrollHeight>el.clientHeight+2){var atEnd=el.scrollTop+el.clientHeight>=el.scrollHeight-2,atTop=el.scrollTop<=0;if((dir>0&&!atEnd)||(dir<0&&!atTop)){el.scrollTop+=dir*Math.max(60,ad);return}}
  navGo(dir)},{passive:false});
 addEventListener('keydown',function(e){
  if(!slideMQ.matches||e.altKey||e.ctrlKey||e.metaKey)return;
