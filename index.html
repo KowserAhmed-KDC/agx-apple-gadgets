@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGX: how Apple Gadgets builds its own brand</title>
+<meta name="claude:search" content="A scrolling story for Apple Gadgets: how Bangladeshi online buyers behave, how big the market is, and how to find, prove, scale and own products as the AGX brand, with content distribution as the engine. Interactive calculators sit inside each chapter.">
+<style>
+/* Plan: one long white page read top to bottom like a book. Serif story text, sans UI. Black ink, one blue. Each chapter = a little story, then one small interactive card. No menu: scrolling is the navigation. */
+:root{--ink:#111;--soft:#555a64;--mute:#8a8f98;--blue:#1f4fff;--blue2:#eef2ff;--line:#e7e7ea;--card:#fafafb;--good:#17894f;--bad:#cf2d23;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+a{color:var(--blue)}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+.hdr{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hdr .in{max-width:1000px;margin:0 auto;height:54px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px}
+.where{font-size:13.5px;color:var(--mute);white-space:nowrap}
+.prog{height:2px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--blue)}
+
+section.ch{padding:130px 22px 20px;position:relative}
+.wrap{max-width:720px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+.lab{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+h2.t{font-family:var(--serif);font-weight:500;font-size:clamp(38px,6.4vw,68px);line-height:1.04;letter-spacing:-.02em;margin-bottom:34px}
+.prose p{font-family:var(--serif);font-size:clamp(20px,2.4vw,23px);line-height:1.62;color:#2a2c31;margin-bottom:22px}
+.prose p b{color:var(--ink);font-weight:600}
+.prose em{color:var(--blue);font-style:normal}
+.rule{width:56px;height:2px;background:var(--ink);margin:70px auto 0}
+
+.tool{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:32px;margin:40px auto 0;max-width:980px}
+.tool .h{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.two.top{align-items:start}
+.big{font-size:clamp(50px,9vw,88px);font-weight:700;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.bl{color:var(--soft);font-size:16px;margin-top:8px}
+.say{font-family:var(--serif);font-size:20px;line-height:1.5;margin-top:16px;color:#2a2c31}
+.fine{font-size:13.5px;color:var(--mute);margin-top:16px;line-height:1.5}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--blue);background:var(--blue2);border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:1px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.row3 b{display:block;font-size:24px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
+.row3 span{font-size:13px;color:var(--mute)}
+
+.ctl{display:block;margin-bottom:24px}.ctl:last-child{margin-bottom:0}
+.ctl .r{display:flex;justify-content:space-between;gap:10px;font-size:16px;margin-bottom:6px}
+.ctl .r output{font-weight:650;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--ink) var(--p,50%),#dcdce0 var(--p,50%))}
+input[type=range]::-moz-range-track{height:5px;border-radius:99px;background:#dcdce0}
+input[type=range]::-moz-range-progress{height:5px;border-radius:99px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.16);box-shadow:0 2px 8px rgba(0,0,0,.22);margin-top:-10px}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.16);box-shadow:0 2px 8px rgba(0,0,0,.22)}
+
+.btn{cursor:pointer;border:0;border-radius:99px;padding:11px 22px;font-size:15.5px;font-weight:600;background:var(--ink);color:#fff}
+.btn:hover{background:#000}.btn.sec{background:#ececef;color:var(--ink)}.btn.sec:hover{background:#e0e0e4}
+.seg{display:inline-flex;background:#ececef;border-radius:99px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{all:unset;cursor:pointer;padding:9px 18px;border-radius:99px;font-size:15px;font-weight:600;color:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg button:not([aria-pressed="true"]):hover{background:rgba(0,0,0,.07)}
+.seg button:focus-visible{outline:3px solid var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{all:unset;cursor:pointer;padding:11px 18px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:15.5px}
+.chip:hover{border-color:#bbb}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:focus-visible{outline:3px solid var(--blue)}
+
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:110px 22px 60px}
+.hero .lab{margin-bottom:26px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(48px,10vw,118px);line-height:1;letter-spacing:-.03em;max-width:12ch}
+.hero h1 i{font-style:italic;color:var(--blue)}
+.hero p{font-family:var(--serif);font-size:clamp(20px,2.6vw,26px);color:var(--soft);max-width:30em;margin:30px auto 0;line-height:1.45}
+.cue{margin-top:56px;font-size:14px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}
+.cue span{display:block;font-size:26px;margin-top:6px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.cue span{animation:none}}
+.four{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px;font-size:15px;font-weight:600}
+.four span{padding:8px 16px;border:1.5px solid var(--ink);border-radius:99px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:40px auto 0;max-width:980px}
+.stat{padding:26px 18px 22px;border-right:1px solid var(--line)}.stat:last-child{border-right:0}
+.stat b{display:block;font-size:clamp(34px,5vw,52px);letter-spacing:-.04em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:14px;color:var(--soft);margin-top:8px;line-height:1.35}
+.stat small{display:block;font-size:11.5px;color:var(--mute);margin-top:6px}
+
+/* habits */
+.hab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px;align-items:start}
+.hlist{display:grid;gap:8px}
+.hb{all:unset;cursor:pointer;display:flex;gap:14px;align-items:center;padding:15px 16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:16.5px}
+.hb:hover{border-color:#bbb}
+.hb .n{width:30px;height:30px;border-radius:50%;background:#efeff2;display:grid;place-items:center;font-size:13px;flex:none}
+.hb[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.hb[aria-pressed="true"] .n{background:var(--blue);color:#fff}
+.hb:focus-visible{outline:3px solid var(--blue)}
+.hdet{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;position:sticky;top:80px}
+.hdet h3{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15;margin-bottom:12px}
+.hdet p{color:#2a2c31;font-size:17px;margin-bottom:14px}
+.hdet .us{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.hdet .us small{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--blue);margin-bottom:4px}
+.pay{display:flex;height:34px;border-radius:99px;overflow:hidden;margin:10px 0 12px}
+.pay div{display:grid;place-items:center;color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap}
+
+/* generic bits */
+.meter{height:12px;background:#e6e6ea;border-radius:99px;position:relative;margin:8px 0 22px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--blue);transition:width .25s}
+.meter u{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink);border-radius:2px}
+.verdict{border-radius:18px;padding:18px 20px;display:flex;gap:14px;align-items:center;margin-top:6px}
+.verdict.ok{background:#e6f5ec}.verdict.no{background:#fbeceb}
+.verdict .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:19px;flex:none}
+.verdict.ok .ic{background:var(--good)}.verdict.no .ic{background:var(--bad)}
+.verdict b{display:block;font-size:19px;line-height:1.2}
+.stack{display:flex;height:16px;border-radius:99px;overflow:hidden;margin-top:18px;background:#e6e6ea}.stack div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--soft);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.cw svg{width:100%;height:auto;display:block}.cw text{font-family:var(--sans);font-size:11.5px;fill:#8a8f98}
+.ck{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);cursor:pointer;background:#fff;margin-bottom:8px;width:100%}
+.ck:hover{border-color:#bbb}.ck:focus-visible{outline:3px solid var(--blue)}
+.ck .bx{width:26px;height:26px;border-radius:50%;border:2px solid #c9c9ce;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.ck[aria-checked="true"]{border-color:var(--ink);background:#fff}.ck[aria-checked="true"] .bx{background:var(--ink);border-color:var(--ink)}
+.ck b{font-size:16.5px;display:block;line-height:1.25}.ck span.s{font-size:13.5px;color:var(--mute)}
+.chs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}
+.chb{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;background:#fff}
+.chb:hover{border-color:#bbb}.chb[aria-pressed="true"]{border-color:var(--ink)}.chb:focus-visible{outline:3px solid var(--blue)}
+.chb b{display:block;font-size:16px}.chb .v{font-size:30px;font-weight:700;letter-spacing:-.02em;display:block;margin-top:6px;line-height:1.1;font-variant-numeric:tabular-nums}.chb .t{font-size:13px;color:var(--mute)}
+.chb[aria-pressed="false"] .v{color:#c9c9ce}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.lp{all:unset;box-sizing:border-box;cursor:pointer;border-radius:16px;padding:14px;background:#fff;border:1.5px solid var(--line)}
+.lp:hover{border-color:#bbb}.lp[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}.lp:focus-visible{outline:3px solid var(--blue)}
+.lp small{font-size:12px;font-weight:700;opacity:.55}.lp b{display:block;font-size:17px;margin-top:2px}
+.lpd{margin-top:14px;font-family:var(--serif);font-size:19px;color:#2a2c31;min-height:56px}
+.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ph div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 18px}
+.ph small{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.08em}
+.ph b{display:block;font-family:var(--serif);font-size:22px;font-weight:500;margin:4px 0 2px}
+.ph .v{font-size:32px;font-weight:700;letter-spacing:-.03em;display:block;margin:8px 0}
+.ph p{font-size:14.5px;color:var(--soft);line-height:1.45}
+details.rk{border-bottom:1px solid var(--line)}
+details.rk summary{cursor:pointer;padding:20px 2px;font-family:var(--serif);font-size:23px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.rk summary::-webkit-details-marker{display:none}details.rk summary::after{content:"+";font-family:var(--sans);font-size:24px;color:var(--blue);line-height:1}
+details.rk[open] summary::after{content:"–"}details.rk .b{padding:0 2px 20px;color:#2a2c31;max-width:62ch;font-size:16.5px}
+details.more summary{cursor:pointer;font-weight:600;color:var(--blue);list-style:none;padding:6px 0}details.more summary::-webkit-details-marker{display:none}
+.pill{display:inline-block;padding:6px 14px;border-radius:99px;font-size:14px;font-weight:600;margin:4px 6px 0 0;background:#ececef}
+.pill.good{background:#e6f5ec;color:var(--good)}.pill.bad{background:#fbeceb;color:var(--bad)}.pill.warn{background:#fff3df;color:#a35f00}
+.finale{padding:140px 22px 80px;text-align:center}
+.finale h2{font-family:var(--serif);font-weight:500;font-size:clamp(40px,7vw,80px);line-height:1.04;letter-spacing:-.025em;max-width:14ch;margin:0 auto 26px}
+.finale p.l{font-family:var(--serif);font-size:clamp(20px,2.4vw,24px);color:var(--soft);max-width:34em;margin:0 auto}
+.fg{display:grid;grid-template-columns:repeat(4,1fr);max-width:980px;margin:50px auto 0;border-top:1px solid var(--ink)}
+.fg div{padding:26px 12px;border-right:1px solid var(--line)}.fg div:last-child{border-right:0}
+.fg b{display:block;font-size:clamp(34px,5vw,56px);letter-spacing:-.04em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.fg span{font-size:14px;color:var(--soft)}
+.src{max-width:720px;margin:90px auto 0;padding:26px 22px 80px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);line-height:1.6}
+.src a{color:var(--soft)}
+.credit{max-width:980px;margin:0 auto;padding:10px 22px 90px}
+.cpanel{background:#111;color:#fff;border-radius:34px;padding:72px 44px 56px;text-align:center;position:relative;overflow:hidden}
+.cpanel:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:2px solid rgba(255,255,255,.07);left:-170px;top:-200px}
+.cpanel:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:2px solid rgba(31,79,255,.45);right:-170px;bottom:-230px}
+.cpanel>*{position:relative;z-index:1}
+.credit .by{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#9aa0ab}
+.credit .nm{font-family:var(--serif);font-size:clamp(46px,8vw,86px);font-weight:500;letter-spacing:-.025em;line-height:1;margin:18px 0 10px}
+.credit .role{font-size:16px;color:#c9ccd3;letter-spacing:.04em}
+.credit .div{width:56px;height:2px;background:#1f4fff;margin:36px auto}
+.credit .tl{font-family:var(--serif);font-style:italic;font-size:clamp(26px,4.4vw,46px);line-height:1.25;letter-spacing:-.01em;max-width:18em;margin:0 auto}
+.credit .tl b{font-style:normal;font-weight:500;color:#fff;border-bottom:2px solid #1f4fff;padding-bottom:2px}
+.credit .tl span{color:#9aa0ab}
+.credit .three{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.credit .three i{font-style:normal;font-size:14px;font-weight:600;padding:8px 16px;border:1px solid rgba(255,255,255,.25);border-radius:99px;color:#e8eaee}
+.credit .ln{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+.credit .ln a{color:#111;background:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:99px}
+.credit .ln a:hover{background:#e6e9f5}
+.credit .logo{margin-bottom:26px}
+@media (max-width:600px){.cpanel{padding:52px 22px 40px;border-radius:26px}}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:7px 11px;border-radius:10px;z-index:60;display:none;max-width:260px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:99px;font-size:14.5px;z-index:70;display:none}
+@media (max-width:820px){.two,.hab{grid-template-columns:1fr;gap:26px}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.chs{grid-template-columns:1fr}.loop{grid-template-columns:1fr 1fr}.ph{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}.fg div:nth-child(2){border-right:0}.fg div:nth-child(-n+2){border-bottom:1px solid var(--line)}.tool{padding:24px 20px;border-radius:22px}.hdet{position:static}section.ch{padding-top:100px}.where{display:none}}
+@media (max-width:480px){.ph{grid-template-columns:1fr}.row3{grid-template-columns:1fr 1fr}}
+</style>
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<header class="hdr"><div class="in">
+  <div class="brand"><svg width="36" height="24" viewBox="0 0 46 30" role="img" aria-label="Logo"><circle cx="15" cy="15" r="12" fill="none" stroke="#111" stroke-width="3"/><circle cx="31" cy="15" r="12" fill="none" stroke="#1f4fff" stroke-width="3"/></svg>Online Head Office</div>
+  <div class="where" id="where"></div>
+</div><div class="prog"><i id="prog"></i></div></header>
+
+<main>
+<!-- HERO -->
+<section class="hero" data-name="Start">
+  <div class="lab">The AGX story · Apple Gadgets</div>
+  <h1>A phone, a shopper, and a <i>very small</i> test.</h1>
+  <p>How Apple Gadgets can test dozens of products for almost nothing, grow the winners, and build its own brand.</p>
+  <div class="four"><span>Find</span><span>Prove</span><span>Scale</span><span>Own</span></div>
+  <div class="cue">Scroll to begin<span>↓</span></div>
+</section>
+
+<!-- 1 BUYER -->
+<section class="ch" data-name="1 · The buyer" id="c1">
+  <div class="wrap rv"><div class="lab">Chapter 1</div><h2 class="t">Meet the buyer.</h2>
+  <div class="prose">
+    <p>It is ten at night in Dhaka. Rafi has finished work and is scrolling Facebook. A short video shows a small gadget that fixes a small, annoying problem.</p>
+    <p>He does not press buy. He types one word in the inbox: <b>“Price?”</b> He gets an answer, thinks for an hour, and tells the seller to send it and he will pay the rider <em>in cash at the door</em>.</p>
+    <p>Millions of people shop exactly like Rafi. Understanding him is <b>half of this business</b>.</p>
+  </div></div>
+  <div class="stats rv" id="stats"></div>
+  <div class="wrap rv" style="margin-top:60px"><div class="prose"><p>Six habits explain how he buys. Tap each one, and see what it means for us.</p></div></div>
+  <div class="tool rv"><div class="h">Six habits of the Bangladeshi online buyer</div>
+    <div class="hab"><div class="hlist" id="hlist"></div><div class="hdet" id="hdet" aria-live="polite"></div></div></div>
+  <div class="rule"></div>
+</section>
+
+<!-- 2 ROOM -->
+<section class="ch" data-name="2 · The room" id="c2">
+  <div class="wrap rv"><div class="lab">Chapter 2</div><h2 class="t">How big is the room?</h2>
+  <div class="prose"><p>Rafi is not alone. Estimates put Bangladesh’s online shopping at about <b>$6 to $7.4 billion</b> in 2025. Yet that is only <b>3 to 5%</b> of all retail. Most buying has not moved online.</p>
+  <p>The biggest name, Daraz Bangladesh, sold roughly <b>$265 million</b>. So the room is very large, and no single player fills it.</p></div></div>
+  <div class="tool rv"><div class="h">Try it · what share could we take?</div>
+    <div style="margin-bottom:24px"><div class="seg" role="group" aria-label="Estimate source"><button id="tam0">$6.04B · ECDB</button><button id="tam1">$7.41B · PayNXT360</button></div></div>
+    <div class="two"><div><div data-ctl="samPct"></div><div data-ctl="share"></div></div>
+    <div><svg id="bars" viewBox="0 0 440 190" width="100%" role="img" aria-label="Bars: online market, serviceable by us, our sales, Daraz Bangladesh"></svg></div></div>
+    <div class="row3"><div><b id="mOur"></b><span>our sales a year</span></div><div><b id="mPct"></b><span>of Daraz Bangladesh</span></div><div><b id="mNeed"></b><span>share to match Daraz</span></div></div>
+    <p class="fine">Private estimates differ by about 20%. “Serviceable” means buyers who suit one-product pages and cash on delivery. That share is our assumption.<span class="tag">assumption</span></p></div>
+  <div class="rule"></div>
+</section>
+
+<!-- 3 FIND -->
+<section class="ch" data-name="3 · Find" id="c3">
+  <div class="wrap rv"><div class="lab">Chapter 3 · Find</div><h2 class="t">First, find something people already buy.</h2>
+  <div class="prose"><p>Every week the team looks at what is selling on Daraz, on Facebook pages, and on Alibaba. We do not invent. We <b>borrow demand that already exists</b>.</p>
+  <p>Then comes one rule: if the margin is thin, we never test it. Pick a product below and change its price and cost.</p></div></div>
+  <div class="tool rv"><div class="h">Product finder</div>
+    <div class="chips" id="pchips" role="group" aria-label="Product" style="margin-bottom:28px"></div>
+    <div class="two"><div><div data-ctl="price"></div><div data-ctl="landed"></div></div>
+    <div><div class="bl" style="margin:0 0 6px">Profit per delivered order</div><div class="big" id="fBig"></div><div class="stack" id="fStack"></div><div class="legend" id="fLeg"></div><p class="say" id="fSay"></p></div></div>
+    <p class="fine">Courier cost is set at Tk 150 a trip. The cost per piece is the landed cost, including freight to Bangladesh.<span class="tag">assumption</span></p></div>
+  <div class="rule"></div>
+</section>
+
+<!-- 4 PROVE -->
+<section class="ch" data-name="4 · Prove" id="c4">
+  <div class="wrap rv"><div class="lab">Chapter 4 · Prove</div><h2 class="t">Then let real buyers decide.</h2>
+  <div class="prose"><p>One landing page. One product. <b>Ten dollars</b> of ads. We do not buy stock yet.</p>
+  <p>Remember Rafi? His first word is the price. So that is the signal we count. If more than <b>50 people write</b>, and <b>half of them ask the price</b>, the idea has passed. If not, we drop it and lose almost nothing.</p></div></div>
+  <div class="tool rv"><div class="h">The $10 test · what came back?</div>
+    <div class="two top"><div><div data-ctl="msgs"></div><div data-ctl="ask"></div><div data-ctl="tspend"></div></div>
+    <div><div class="bl" style="margin:0 0 4px">Messages · line at 50</div><div class="meter" id="g1"></div><div class="bl" style="margin:0 0 4px">Asked the price · line at 50%</div><div class="meter" id="g2"></div><div class="verdict" id="tv"></div><p class="fine" id="tnote"></p></div></div></div>
+  <div class="rule"></div>
+</section>
+
+<!-- 5 SCALE -->
+<section class="ch" data-name="5 · Scale" id="c5">
+  <div class="wrap rv"><div class="lab">Chapter 5 · Scale</div><h2 class="t">A winner gets its own brand.</h2>
+  <div class="prose"><p>The test passed. Now the product gets its own brand name, its own landing page, and its own domain. We call it a <b>portfolio</b>.</p>
+  <p>A Manager runs <b>$1,000</b> of ads. Representatives confirm each order by phone, pack it, ship it, and report every day. Returns are the biggest risk with cash on delivery, so watch that slider.</p></div></div>
+  <div class="tool rv"><div class="h">One winner · 1,000 orders placed</div>
+    <div class="two top"><div><p class="bl" style="margin:0 0 20px" id="sFrom"></p><div data-ctl="ret"></div><div data-ctl="ads"></div></div>
+    <div><div class="bl" style="margin:0 0 6px">Profit after returns and ads</div><div class="big" id="sBig"></div><div class="stack" id="sStack"></div><div class="legend" id="sLeg"></div><p class="say" id="sSay"></p></div></div>
+    <div class="row3" id="sK"></div>
+    <details class="more" style="margin-top:22px;border-top:1px solid var(--line);padding-top:14px"><summary>A day in the life · the daily report</summary>
+      <p class="fine" style="margin:8px 0 20px">Every day the Manager and Representatives send these four numbers. We flag trouble early.</p>
+      <div class="two top"><div><div data-ctl="dspend"></div><div data-ctl="dmsgs"></div></div><div><div data-ctl="ddel"></div><div data-ctl="dretd"></div></div></div>
+      <div class="row3" id="dK"></div><div id="dChips" style="margin-top:12px"></div></details></div>
+  <div class="rule"></div>
+</section>
+
+<!-- 6 OWN -->
+<section class="ch" data-name="6 · Own" id="c6">
+  <div class="wrap rv"><div class="lab">Chapter 6 · Own</div><h2 class="t">The best ones become ours.</h2>
+  <div class="prose"><p>After a few months, a handful of winners keep selling while others fade. Those are the ones we keep. We ask the factory to make them <b>to our spec, under our own name: AGX</b>.</p>
+  <p>Best of all are products that need a <b>refill</b>: a filter, a cartridge, a kit. Printers and razors work this way. The machine is cheap, and the refill keeps paying.</p></div></div>
+  <div class="tool rv"><div class="h">Is it ready for AGX? · tap what is true</div>
+    <div class="two top"><div id="check"></div><div style="text-align:center"><svg id="ring" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Graduation score"></svg><div style="font-family:var(--serif);font-size:30px;margin-top:6px" id="gT"></div><p class="say" id="gX"></p></div></div></div>
+  <div class="tool rv"><div class="h">Why refills matter · 100 customers over 24 months</div>
+    <div class="two top"><div><div data-ctl="reorder"></div><div data-ctl="every"></div><div data-ctl="rprofit"></div><div data-ctl="mprofit"></div></div>
+    <div class="cw"><svg id="chart" viewBox="0 0 560 270" role="img" aria-label="Cumulative profit: machine only against machine plus refills"></svg><p class="say" id="rNote"></p></div></div>
+    <p class="fine">Assumed numbers. Refills work only if they fit our machine and customers are reminded in time.<span class="tag">assumption</span></p></div>
+  <div class="rule"></div>
+</section>
+
+<!-- 7 CONTENT DISTRIBUTION -->
+<section class="ch" data-name="7 · Content Distribution" id="c7">
+  <div class="wrap rv"><div class="lab">Chapter 7 · Content Distribution</div><h2 class="t">Behind every step, one engine.</h2>
+  <div class="prose"><p>How did Rafi find the product in the first place? A short video. <b>Content</b> brings free messages, and it shows which idea works. <b>Ads</b> then push the best videos to many more people.</p>
+  <p>Daraz reports that creators and affiliates drove over a fifth of its sales in the 2025 11.11 sale. People trust people. Together, content and ads sell more than ads alone.</p></div></div>
+  <div class="tool rv"><div class="h">Content Distribution · tap a channel to turn it on or off</div>
+    <div class="chs" id="chs"></div>
+    <div class="two top"><div><div data-ctl="ppw"></div><div data-ctl="views"></div><div data-ctl="mrate"></div><div data-ctl="rads"></div><div data-ctl="proven"></div><div data-ctl="close"></div></div>
+    <div><div class="bl" style="margin:0 0 6px">Orders each month · content + ads</div><div class="big" id="rBig"></div><div class="bl" id="rBl"></div><svg id="rChart" viewBox="0 0 440 130" width="100%" role="img" aria-label="Orders: ads only against content plus ads" style="margin-top:20px"></svg><p class="say" id="rSay"></p><div class="row3" id="rK"></div></div></div>
+    <p class="fine">Price, cost and returns come from your Find and Scale choices. Plain ads cost $0.30 a message, and content costs $4 a post.<span class="tag">assumption</span></p></div>
+  <div class="tool rv"><div class="h">The content loop · tap a step</div><div class="loop" id="loop"></div><p class="lpd" id="lpd"></p></div>
+  <div class="rule"></div>
+</section>
+
+<!-- 8 GROWTH -->
+<section class="ch" data-name="8 · How far" id="c8">
+  <div class="wrap rv"><div class="lab">Chapter 8</div><h2 class="t">How far can this go?</h2>
+  <div class="prose"><p>Now put it all together. Test more products each month, keep the winners, grow them, and turn the best into AGX. Move the numbers and watch a year unfold.</p></div></div>
+  <div class="tool rv"><div class="h">Your year with AGX</div>
+    <div class="two top"><div><div data-ctl="htest"></div><div data-ctl="hwin"></div><div data-ctl="hvol"></div><div data-ctl="hgrad"></div><p class="fine" style="margin-top:0">About 3 in 10 winners fade within the year.<span class="tag">assumption</span></p></div>
+    <div id="fun"></div></div>
+    <div style="margin-top:28px"><div class="bl" style="margin:0 0 6px">Compared with Daraz Bangladesh, about $22M a month</div><div class="meter" style="margin:8px 0 12px"><i id="hMeter"></i></div><p class="say" id="hNote" style="margin:0"></p></div></div>
+  <div class="wide rv" style="margin-top:40px"><div class="ph" id="ph"></div><p class="fine" style="text-align:center;max-width:60ch;margin:18px auto 0">These phases are targets, not forecasts. We found no proven example of a one-product group reaching $22M a month.</p></div>
+  <div class="rule"></div>
+</section>
+
+<!-- 9 HONEST -->
+<section class="ch" data-name="9 · The honest part" id="c9">
+  <div class="wrap rv"><div class="lab">Chapter 9</div><h2 class="t">The honest part.</h2>
+  <div class="prose"><p>Good plans name their risks early. Here are the six that matter. Open one to see what we do.</p></div>
+    <div style="margin-top:14px">
+    <details class="rk" open><summary>Returns on cash-on-delivery orders</summary><div class="b">One industry blog puts COD returns at 20 to 30%, so treat that as rough. We track every return daily, block repeat fake buyers, and confirm each order by phone before it ships.
+      <div style="margin-top:16px"><div class="fine" style="margin:0 0 8px">Stress test with your own numbers:</div><div id="stress"></div><p id="stressNote" class="say"></p></div></div></details>
+    <details class="rk"><summary>Cash stuck with couriers</summary><div class="b">Couriers pay days after delivery. We plan stock money to cover the wait and track what each courier owes.</div></details>
+    <details class="rk"><summary>Warranty and service</summary><div class="b">Pumps and purifiers need service. AGX starts with kitchen items and refills, and adds machines when service and spare parts are ready.</div></details>
+    <details class="rk"><summary>Copycats</summary><div class="b">One-product pages are easy to copy. The AGX name, our refill size and our customer list are the defence.</div></details>
+    <details class="rk"><summary>Only a few products will win</summary><div class="b">In many brand groups one or two brands carry the rest. We keep each test cheap and buy stock only for products that pass.</div></details>
+    <details class="rk"><summary>The jump to $22M a month</summary><div class="b">No proven example found. We hold each phase to its gate and read the real numbers every week.</div></details></div></div>
+</section>
+
+<!-- FINALE -->
+<section class="finale" data-name="The end">
+  <div class="rv"><h2>Many cheap tests. One brand that keeps its customers.</h2>
+  <p class="l">Find with research. Prove with ten dollars. Scale only what sells. Own the best as AGX. And behind it all, content and ads working together, with every number in front of us every day.</p>
+  <div class="fg" id="fg"></div>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:36px;flex-wrap:wrap"><button class="btn" id="copy">Copy summary</button><button class="btn sec" id="reset">Reset all numbers</button></div>
+  <p class="fine" style="max-width:52ch;margin:22px auto 0">All results use assumed numbers you can change. They are targets, not forecasts.</p></div>
+</section>
+
+<div class="src">
+  <b style="color:var(--soft)">Sources.</b> Market size: <a href="https://ecdb.com/resources/sample-data/market/bd/all">ECDB</a>, <a href="https://www.researchandmarkets.com/r/1r2vfp">PayNXT360</a>. Online share of retail: <a href="https://www.thedailystar.net/supplements-0/news/e-commerce-can-be-bangladeshs-next-growth-engine-if-policy-keeps-pace-3971006">Daily Star</a>. Payments: <a href="https://paymentscmi.com/insights/bangladesh-ecommerce-market-insights/">PCMI</a>. Daraz Bangladesh sales: <a href="https://ecdb.com/resources/sample-data/retailer/daraz">ECDB</a>. Internet users: <a href="https://datareportal.com/reports/digital-2025-bangladesh">DataReportal</a>. Facebook users: <a href="https://napoleoncat.com/stats/social-media-users-in-bangladesh/2025/">NapoleonCat</a>. Facebook page sellers: <a href="https://en.ittefaq.com.bd/15747/eid-online-shopping-gains-momentum">Daily Ittefaq</a>. Trust, fraud and cash on delivery: <a href="https://www.trade.gov/country-commercial-guides/bangladesh-ecommerce">US Trade Administration</a>, <a href="https://www.dhl.com/discover/en-bd/e-commerce-advice/e-commerce-trends/guide-to-f-commerce-in-bangladesh">DHL</a>. Young shoppers and Facebook pages: <a href="https://core.ac.uk/download/304991386.pdf">BRAC University study</a>. Eid sales: <a href="https://www.dhakatribune.com/business/269927/e-commerce-sales-rise-40%25-this-eid">Dhaka Tribune</a>. Daraz 11.11: <a href="https://www.tbsnews.net/economy/corporates/daraz-sees-over-200000-more-buyers-1111-festival-year-537698">TBS</a>, <a href="https://digibanglatech.news/159624">DigiBangla</a>, <a href="https://digibanglatech.news/160206">DigiBangla</a>. Brand-group model: <a href="https://maveronvc.substack.com/p/a-modern-house-of-brands-why-the">Maveron</a>. Razor-and-blades examples and all calculators use general knowledge and assumed numbers.
+</div>
+<footer class="credit"><div class="cpanel rv">
+<svg class="logo" width="54" height="36" viewBox="0 0 46 30" role="img" aria-label="Logo"><circle cx="15" cy="15" r="12" fill="none" stroke="#fff" stroke-width="3"/><circle cx="31" cy="15" r="12" fill="none" stroke="#1f4fff" stroke-width="3"/></svg>
+<div class="by">Prepared by</div><div class="nm">Kowser Ahmed</div><div class="role">Consultant and Founder</div>
+<div class="div"></div>
+<p class="tl"><b>R&amp;D-backed</b> marketing, sales <span>and</span> systems</p>
+<div class="three"><i>Research first</i><i>Marketing that sells</i><i>Systems that last</i></div>
+<div class="ln"><a href="https://wa.me/905488324524">WhatsApp +90 548 832 45 24</a><a href="https://onlineheadoffice.com">onlineheadoffice.com</a><a href="https://linkedin.com/in/kowserahmed">LinkedIn</a></div>
+</div></footer>
+</main>
+<div class="tip" id="tip"></div><div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var tip=$('tip');
+function showTip(e,t){tip.textContent=t;tip.style.display='block';var x=e.clientX+14;if(x>innerWidth-270)x=e.clientX-250;tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.display='none'}
+function hover(el,f){el.addEventListener('mousemove',function(e){showTip(e,typeof f==='function'?f():f)});el.addEventListener('mouseleave',hideTip)}
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function tk(n){return (n<0?'–':'')+'Tk '+fmt(Math.abs(n))}
+function tkS(n){var a=Math.abs(n),s=n<0?'–':'';if(a>=1e7)return s+'Tk '+(a/1e7).toFixed(2)+' Cr';if(a>=1e5)return s+'Tk '+(a/1e5).toFixed(1)+' Lakh';return s+'Tk '+fmt(a)}
+function usd(n){var a=Math.abs(n),s=n<0?'–':'';if(a>=1e9)return s+'$'+(a/1e9).toFixed(2)+'B';if(a>=1e6)return s+'$'+(a/1e6).toFixed(a>=1e7?0:1)+'M';if(a>=1e4)return s+'$'+Math.round(a/1e3)+'K';return s+'$'+fmt(a)}
+function toast(t){var el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){el.style.display='none'},2200)}
+
+var RATE=122,COUR=150,UNITS=1000,BASECPM=0.30,POSTCOST=4;
+var CH=[['Facebook pages',1.0],['TikTok',1.6],['YouTube Shorts',1.2]];
+var PRODS=[['Mini car vacuum',1200,350],['Posture belt',900,250],['Blender bottle',1100,320],['Neck massager',2200,800],['Pet water fountain',1800,600]];
+var DEF={tam:0,samPct:45,share:1,sel:0,msgs:62,ask:58,tspend:10,price:1200,landed:350,ret:20,ads:1000,dspend:40,dmsgs:80,ddel:30,dretd:6,ck:[false,false,false,false,false],reorder:50,every:4,rprofit:400,mprofit:300,htest:8,hwin:15,hvol:50000,hgrad:20,ch:[true,true,true],ppw:7,views:2000,mrate:0.3,close:30,rads:1000,proven:50,loop:0,hab:0};
+var S=JSON.parse(JSON.stringify(DEF));
+var hot=window.claude&&window.claude.hot;
+function merge(d){if(!d||typeof d!=='object')return;for(var k in DEF){if(k in d&&typeof d[k]===typeof DEF[k]){if(Array.isArray(DEF[k])){if(Array.isArray(d[k])&&d[k].length===DEF[k].length)S[k]=d[k]}else S[k]=d[k]}}}
+function save(){if(hot&&hot.snapshot)hot.snapshot(function(){return S})}
+var F={tk:tk,pct:function(v){return v+'%'},pct2:function(v){return (+v).toFixed(2)+'%'},usd:function(v){return '$'+fmt(v)},int:fmt,mo:function(v){return v+' months'},usdm:function(v){return usd(v)+' a month'}};
+var CTL={samPct:['Share that suits one-product pages and COD',20,70,1,'pct'],share:['Our share of that part',0.5,15,0.5,'pct'],
+ price:['Selling price',400,3000,50,'tk'],landed:['Cost per piece, landed',100,1500,10,'tk'],
+ msgs:['Messages received',0,150,1,'int'],ask:['Share who asked the price',0,100,1,'pct'],tspend:['Test spend',5,30,1,'usd'],
+ ret:['Orders returned',0,60,1,'pct'],ads:['Ad budget',100,3000,50,'usd'],
+ dspend:['Ad spend today',0,150,1,'usd'],dmsgs:['Messages today',0,300,1,'int'],ddel:['Orders delivered',0,100,1,'int'],dretd:['Orders returned',0,60,1,'int'],
+ reorder:['Customers who reorder',10,90,5,'pct'],every:['Refill needed every',2,12,1,'mo'],rprofit:['Profit per refill',100,1000,50,'tk'],mprofit:['Profit per machine',0,1500,50,'tk'],
+ htest:['Products we test each month',2,40,1,'int'],hwin:['Share that become winners',5,40,1,'pct'],hvol:['Sales per winner, each month',10000,100000,5000,'usdm'],hgrad:['Winners that become AGX',5,50,5,'pct'],
+ ppw:['Posts a week, per channel',1,30,1,'int'],views:['Average views per post',200,10000,100,'int'],mrate:['Views that become a message',0.1,1,0.05,'pct2'],rads:['Monthly ad budget',100,3000,50,'usd'],proven:['Ads that use proven content',0,100,5,'pct'],close:['Messages that become orders',10,50,1,'pct']};
+
+var HABITS=[
+ ['Ask the price first','In Bangladesh the first message is usually “price?”. Buyers want a person to answer before they trust a page. Many then order only after a phone call.','Our $10 test counts price questions, because that is the real buying signal.'],
+ ['Cash at the door','Cash on delivery is the main way to pay. One payments study puts it at about three in four online orders, and a trade report says over nine in ten users prefer it.','Returns become the biggest cost. We confirm every order by phone and watch returns daily.'],
+ ['Trust a person, not a brand','Fraud and weak dispute handling make buyers careful, especially on Facebook pages where rules are loose.','Faces, voices, proof videos and real reviews build trust. Over time the AGX name does that job for us.'],
+ ['Festivals decide the year','Eid and big sale days such as 11.11 move huge volumes. In one Ramadan, a trade body reported online sales up about 40%. Daraz’s 11.11 sale reached Tk 320 crore in 2022.','We plan content and stock for the peaks, not for an average week.'],
+ ['Young and on the phone','Research on Bangladeshi online shoppers finds the 18 to 23 age group buys most, and Facebook pages are the most used channel.','Short vertical video comes first: Facebook, TikTok, YouTube Shorts.'],
+ ['Cities first, then everywhere','Daraz reported orders from all 64 districts in its 2025 11.11 sale, and over a quarter of sales came from first-time buyers.','Courier coverage matters. Each new first-time buyer is room we can grow into.']];
+var LOOP=[['1','Make','Short videos that show the product in use. Three ideas for each product to start.'],['2','Post','Post the same videos on Facebook pages, TikTok and YouTube Shorts. Free messages start here.'],['3','Spot the winner','A video with about double the average messages is a winner. Its idea works.'],['4','Boost','Put ad money behind the winning videos. Proven ads cost less per message, and the best ideas move to the next product.']];
+var PHS=[['PHASE 1','Prove one','Month 1','profit','Gate: profit after returns, with returns under 20%.'],['PHASE 2','Ten portfolios','Months 2–6','$150K','Gate: 3+ winners and $150K in sales a month.'],['PHASE 3','Fifty portfolios','Months 6–12','$1M','Gate: $1M a month, and the cash gap with couriers covered.'],['PHASE 4','Scale','Years 2–4','$22M','Goal: the level of Daraz Bangladesh a month.']];
+
+/* models */
+function profitOf(P,L,r,adsUsd){var del=UNITS*(1-r),rets=UNITS*r,A=adsUsd*RATE;var rev=del*P,stock=del*L,cour=del*COUR+rets*2*COUR;return {del:del,rev:rev,stock:stock,cour:cour,A:A,profit:rev-stock-cour-A,be:(UNITS*(P-L-COUR)-A)/(UNITS*(P-L+COUR))}}
+function marginOf(p,L,r){return (1-r)*(p-L-COUR)-r*2*COUR}
+function refillOf(){var pts=[];for(var m=0;m<=24;m++){var b=100*S.mprofit;pts.push([m,b,b+100*S.reorder/100*S.rprofit*Math.floor(m/S.every)])}return pts}
+function testOf(){return {pass:S.msgs>50&&S.ask>=50,cpm:S.msgs>0?S.tspend/S.msgs:null}}
+function reachOf(){var per=[],views=0,posts=0;CH.forEach(function(c,i){var on=S.ch[i],v=on?S.ppw*4.3*S.views*c[1]:0;per.push({views:v,msgs:v*S.mrate/100});views+=v;if(on)posts+=S.ppw*4.3});
+ var org=views*S.mrate/100,cpm=BASECPM*(1-0.35*S.proven/100),paid=S.rads/cpm,m=marginOf(S.price,S.landed,S.ret/100),cc=posts*POSTCOST;
+ var ordC=(org+paid)*S.close/100,spendC=S.rads+cc,ordA=(S.rads/BASECPM)*S.close/100;
+ return {per:per,org:org,paid:paid,cpm:cpm,ordC:ordC,ordA:ordA,profC:ordC*m-spendC*RATE,cpoC:ordC>0?spendC/ordC:null,cpoA:ordA>0?S.rads/ordA:null,orgOrd:org*S.close/100,paidOrd:paid*S.close/100}}
+function yearOf(){var tested=S.htest*12,winY=tested*S.hwin/100,alive=winY*0.7,run=alive*S.hvol;return {tested:tested,winY:winY,run:run,agx:Math.round(winY*S.hgrad/100),pct:run/22e6*100}}
+function summary(){var c=profitOf(S.price,S.landed,S.ret/100,S.ads),L=refillOf()[24],y=yearOf(),t=testOf(),r=reachOf();
+ return 'AGX plan (Apple Gadgets)\n- Product: '+PRODS[S.sel][0]+' at '+tk(S.price)+', cost '+tk(S.landed)+'\n- $10 test: '+S.msgs+' messages, '+S.ask+'% asked the price: '+(t.pass?'winner':'not yet')+'\n- One winner, '+S.ret+'% returns: profit '+tk(c.profit)+' per 1,000 orders; break-even returns '+Math.round(c.be*100)+'%\n- Refills: 100 customers earn '+tk(L[2])+' in 24 months vs '+tk(L[1])+' machine only\n- Content Distribution: '+fmt(r.ordC)+' orders a month vs '+fmt(r.ordA)+' with ads only\n- A year: '+fmt(y.tested)+' tests, '+fmt(y.winY)+' winners, '+usd(y.run)+' a month, '+y.agx+' AGX products\nAssumed numbers, not forecasts.'}
+
+var built=false;
+function build(){
+ /* sliders */
+ [].forEach.call(document.querySelectorAll('[data-ctl]'),function(slot){var k=slot.dataset.ctl,c=CTL[k];slot.outerHTML='<label class="ctl" for="'+k+'"><div class="r"><span>'+c[0]+'</span><output id="o-'+k+'"></output></div><input id="'+k+'" type="range" min="'+c[1]+'" max="'+c[2]+'" step="'+c[3]+'"></label>'});
+ Object.keys(CTL).forEach(function(k){var el=$(k);el.addEventListener('input',function(){S[k]=+el.value;update();save()})});
+ /* stats */
+ var ST=[[77.7,'M','internet users','Jan 2025, DataReportal'],[74,'M','Facebook accounts','end of 2025, NapoleonCat'],['200–250','K','Facebook page sellers','estimate, Daily Ittefaq'],[75,'%','orders paid in cash','PCMI, 2024']];
+ $('stats').innerHTML=ST.map(function(s,i){return '<div class="stat"><b data-to="'+(typeof s[0]==='number'?s[0]:'')+'" data-fixed="'+(typeof s[0]==='number'?'':s[0])+'" data-suf="'+s[1]+'">'+(typeof s[0]==='number'?'0':s[0])+s[1]+'</b><span>'+s[2]+'</span><small>'+s[3]+'</small></div>'}).join('');
+ /* habits */
+ $('hlist').innerHTML=HABITS.map(function(h,i){return '<button class="hb" data-i="'+i+'" aria-pressed="false"><span class="n">'+(i+1)+'</span>'+h[0]+'</button>'}).join('');
+ [].forEach.call($('hlist').querySelectorAll('.hb'),function(b){b.addEventListener('click',function(){S.hab=+b.dataset.i;update();save()})});
+ /* market */
+ $('tam0').addEventListener('click',function(){S.tam=0;update();save()});$('tam1').addEventListener('click',function(){S.tam=1;update();save()});
+ /* products */
+ $('pchips').innerHTML=PRODS.map(function(p,i){return '<button class="chip" data-i="'+i+'" aria-pressed="false">'+p[0]+'</button>'}).join('');
+ [].forEach.call($('pchips').querySelectorAll('.chip'),function(b){b.addEventListener('click',function(){S.sel=+b.dataset.i;S.price=PRODS[S.sel][1];S.landed=PRODS[S.sel][2];update();save()})});
+ /* checklist */
+ var CK=[['Sold for 90+ days','It keeps selling, not one good week.'],['Profit after returns','Money is left after courier and returns.'],['Low return rate','Returns stay under 20%.'],['Repeat-buy potential','A refill, filter or add-on brings people back.'],['Supplier can make it to our spec','Our name, packaging and refill size.']];
+ $('check').innerHTML=CK.map(function(c,i){return '<button class="ck" role="checkbox" aria-checked="false" data-i="'+i+'"><span class="bx"></span><span><b>'+c[0]+'</b><span class="s">'+c[1]+'</span></span></button>'}).join('');
+ [].forEach.call($('check').querySelectorAll('.ck'),function(b){b.addEventListener('click',function(){var i=+b.dataset.i;S.ck[i]=!S.ck[i];update();save()})});
+ /* channels + loop */
+ $('chs').innerHTML=CH.map(function(c,i){return '<button class="chb" data-i="'+i+'" aria-pressed="true"><b>'+c[0]+'</b><span class="v"></span><span class="t">messages a month</span></button>'}).join('');
+ [].forEach.call($('chs').querySelectorAll('.chb'),function(b){b.addEventListener('click',function(){var i=+b.dataset.i;S.ch[i]=!S.ch[i];update();save()})});
+ $('loop').innerHTML=LOOP.map(function(l,i){return '<button class="lp" data-i="'+i+'" aria-pressed="false"><small>STEP '+l[0]+'</small><b>'+l[1]+'</b></button>'}).join('');
+ [].forEach.call($('loop').querySelectorAll('.lp'),function(b){b.addEventListener('click',function(){S.loop=+b.dataset.i;update();save()})});
+ /* phases */
+ $('ph').innerHTML=PHS.map(function(p){return '<div><small>'+p[0]+'</small><b>'+p[1]+'</b><span style="font-size:13px;color:var(--mute)">'+p[2]+'</span><span class="v">'+p[3]+'</span><p>'+p[4]+'</p></div>'}).join('');
+ /* stress */
+ $('stress').innerHTML=[10,20,30,40,50].map(function(x){return '<button class="chip" data-r="'+x+'" aria-pressed="false">'+x+'% returns</button>'}).join(' ');
+ [].forEach.call($('stress').querySelectorAll('.chip'),function(b){b.addEventListener('click',function(){[].forEach.call($('stress').querySelectorAll('.chip'),function(o){o.setAttribute('aria-pressed',o===b)});var pr=profitOf(S.price,S.landed,+b.dataset.r/100,S.ads).profit;$('stressNote').innerHTML='At <b>'+b.dataset.r+'%</b> returns, '+PRODS[S.sel][0].toLowerCase()+' makes <b style="color:'+(pr>=0?'#17894f':'#cf2d23')+'">'+tk(pr)+'</b> per 1,000 orders'+(pr<0?'. It loses money, so we stop the ads and fix the cause.':'.')})});
+ $('reset').addEventListener('click',function(){S=JSON.parse(JSON.stringify(DEF));update();save();toast('All numbers reset')});
+ $('copy').addEventListener('click',function(){try{navigator.clipboard.writeText(summary()).then(function(){toast('Summary copied')},function(){toast('Copy not allowed here')})}catch(e){toast('Copy not allowed here')}});
+ /* scroll: reveal, progress, chapter name */
+ var els=document.querySelectorAll('.rv');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='stats')countUp()}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});[].forEach.call(els,function(el){io.observe(el)})}else{[].forEach.call(els,function(el){el.classList.add('in')});countUp()}
+ var secs=[].slice.call(document.querySelectorAll('[data-name]'));
+ function onScroll(){var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,mx=h.scrollHeight-h.clientHeight;$('prog').style.width=(mx>0?sc/mx*100:0)+'%';var cur=secs[0];secs.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.45)cur=s});$('where').textContent=cur.dataset.name==='Start'?'':cur.dataset.name}
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ built=true;
+}
+var counted=false;
+function countUp(){if(counted)return;counted=true;[].forEach.call(document.querySelectorAll('.stat b[data-to]'),function(el){var to=parseFloat(el.dataset.to);if(isNaN(to)){return}var t0=null,suf=el.dataset.suf,dec=to%1?1:0;function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1300,1),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})}
+
+function update(){
+ Object.keys(CTL).forEach(function(k){var c=CTL[k],el=$(k);el.value=S[k];$('o-'+k).textContent=F[c[4]](S[k]);el.style.setProperty('--p',((S[k]-c[1])/(c[2]-c[1])*100)+'%')});
+ /* habits */
+ [].forEach.call($('hlist').querySelectorAll('.hb'),function(b){b.setAttribute('aria-pressed',+b.dataset.i===S.hab)});
+ var h=HABITS[S.hab],extra='';
+ if(S.hab===1)extra='<div class="pay" role="img" aria-label="Payment mix: cash on delivery 75%, wallets 11%, credit card 8%, debit card 6%"><div style="width:75%;background:#111">Cash 75%</div><div style="width:11%;background:#1f4fff"></div><div style="width:8%;background:#9db3ff"></div><div style="width:6%;background:#c9c9ce"></div></div>';
+ $('hdet').innerHTML='<h3>'+h[0]+'</h3>'+extra+'<p>'+h[1]+'</p><div class="us"><small>WHAT WE DO</small><p style="margin:0">'+h[2]+'</p></div>';
+ /* market */
+ var TAM=S.tam===0?6.04e9:7.41e9,SAM=TAM*S.samPct/100,OUR=SAM*S.share/100,DAR=265e6;
+ $('tam0').setAttribute('aria-pressed',S.tam===0);$('tam1').setAttribute('aria-pressed',S.tam===1);
+ var mb=[['Online market',TAM,'#111'],['Serviceable by us',SAM,'#1f4fff'],['Our sales',OUR,'#9db3ff'],['Daraz Bangladesh',DAR,'#c9c9ce']],mh='',mm=7.5e9;
+ mb.forEach(function(b,i){var y=4+i*46,w=Math.max(b[1]/mm*270,3);mh+='<text x="0" y="'+(y+11)+'" style="font:600 13px -apple-system,sans-serif;fill:#111">'+b[0]+'</text><rect data-t="'+b[0]+': '+usd(b[1])+' a year" x="0" y="'+(y+17)+'" width="'+w.toFixed(1)+'" height="20" rx="6" fill="'+b[2]+'"/><text x="'+(w+9).toFixed(1)+'" y="'+(y+32)+'" style="font:700 13px -apple-system,sans-serif;fill:#111">'+usd(b[1])+'</text>'});
+ $('bars').innerHTML=mh;[].forEach.call($('bars').querySelectorAll('rect'),function(el){hover(el,el.dataset.t)});
+ $('mOur').textContent=usd(OUR);$('mPct').textContent=Math.round(OUR/DAR*100)+'%';$('mNeed').textContent=(DAR/SAM*100).toFixed(1)+'%';
+ /* find */
+ [].forEach.call($('pchips').querySelectorAll('.chip'),function(b){b.setAttribute('aria-pressed',+b.dataset.i===S.sel)});
+ var m=S.price-S.landed-COUR,mp=m/S.price;
+ $('fBig').textContent=tk(m);$('fBig').style.color=m>=0?'':'#cf2d23';
+ var pr=[['Product',S.landed,'#111'],['Courier',COUR,'#8a8f98'],['Profit',Math.max(m,0),'#1f4fff']],pt=pr.reduce(function(a,q){return a+q[1]},0)||1;
+ $('fStack').innerHTML=pr.map(function(q){return '<div data-t="'+q[0]+': '+tk(q[1])+'" style="width:'+(q[1]/pt*100)+'%;background:'+q[2]+'"></div>'}).join('');
+ $('fLeg').innerHTML=pr.map(function(q){return '<span><i style="background:'+q[2]+'"></i>'+q[0]+' '+Math.round(q[1]/pt*100)+'%</span>'}).join('');
+ [].forEach.call($('fStack').children,function(el){hover(el,el.dataset.t)});
+ $('fSay').textContent=m<=0?'Every sale loses money. We skip this one.':(mp<0.15?'The margin is thin. A few returns would erase it. We skip it, or find a cheaper source.':(mp<0.3?'A fair margin. Worth a $10 test.':'A strong margin. This one earns a $10 test right now.'));
+ /* prove */
+ var tt=testOf();
+ $('g1').innerHTML='<i style="width:'+Math.min(S.msgs/150*100,100)+'%;background:'+(S.msgs>50?'#1f4fff':'#9db3ff')+'"></i><u style="left:'+(50/150*100)+'%"></u>';
+ $('g2').innerHTML='<i style="width:'+S.ask+'%;background:'+(S.ask>=50?'#1f4fff':'#9db3ff')+'"></i><u style="left:50%"></u>';
+ $('tv').className='verdict '+(tt.pass?'ok':'no');
+ $('tv').innerHTML='<div class="ic">'+(tt.pass?'✓':'×')+'</div><div><b>'+(tt.pass?PRODS[S.sel][0]+' is a winner':'Not a winner yet')+'</b><span style="color:#2a2c31">'+(tt.pass?'Next: $1,000 in ads and 1,000 pieces.':(S.msgs<=50?'Need more than 50 messages.':'Need at least half asking the price.'))+'</span></div>';
+ $('tnote').textContent='Cost per message: '+(tt.cpm===null?'–':'$'+tt.cpm.toFixed(2))+' · '+Math.round(S.msgs*S.ask/100)+' people asked the price.';
+ /* scale */
+ var c=profitOf(S.price,S.landed,S.ret/100,S.ads);
+ $('sFrom').innerHTML='Product: <b>'+PRODS[S.sel][0]+'</b> · sells at <b>'+tk(S.price)+'</b> · costs <b>'+tk(S.landed)+'</b> <span class="fine" style="display:block;margin-top:4px">Change them in Chapter 3.</span>';
+ $('sBig').textContent=tkS(c.profit);$('sBig').style.color=c.profit>=0?'':'#cf2d23';
+ var parts=[['Product cost',c.stock,'#111'],['Courier',c.cour,'#8a8f98'],['Ads',c.A,'#9db3ff'],['Profit',Math.max(c.profit,0),'#1f4fff']],tot=parts.reduce(function(a,q){return a+q[1]},0)||1;
+ $('sStack').innerHTML=parts.map(function(q){return '<div data-t="'+q[0]+': '+tk(q[1])+'" style="width:'+(q[1]/tot*100)+'%;background:'+q[2]+'"></div>'}).join('');
+ $('sLeg').innerHTML=parts.map(function(q){return '<span><i style="background:'+q[2]+'"></i>'+q[0]+' '+Math.round(q[1]/tot*100)+'%</span>'}).join('');
+ [].forEach.call($('sStack').children,function(el){hover(el,el.dataset.t)});
+ $('sSay').innerHTML=c.profit<0?'This winner loses money. Raise the price, lower the cost, or cut returns.':'Profit holds until returns reach about <b>'+Math.round(c.be*100)+'%</b>.'+(S.ret>=c.be*100-8?' That is close, so we confirm every order by phone.':'');
+ var stockUsd=UNITS*S.landed/RATE;
+ $('sK').innerHTML='<div><b>'+(c.del>0?tk(c.profit/c.del):'–')+'</b><span>per delivered order</span></div><div><b>$'+fmt(stockUsd+S.ads)+'</b><span>cash to start one</span></div><div><b>$'+fmt((stockUsd+S.ads)*10)+'</b><span>cash to start ten</span></div>';
+ var dcpm=S.dmsgs>0?S.dspend/S.dmsgs:null,drr=(S.ddel+S.dretd)>0?S.dretd/(S.ddel+S.dretd)*100:0;
+ $('dK').innerHTML='<div><b>'+(dcpm===null?'–':'$'+dcpm.toFixed(2))+'</b><span>cost per message</span></div><div><b>'+Math.round(drr)+'%</b><span>return rate today</span></div><div><b>'+tkS(S.ddel*S.price)+'</b><span>delivered today</span></div>';
+ $('dChips').innerHTML=(dcpm===null?'<span class="pill warn">No messages today</span>':dcpm>0.8?'<span class="pill bad">Cost per message high</span>':'<span class="pill good">Cost per message ok</span>')+(drr>20?'<span class="pill bad">Returns above 20%</span>':'<span class="pill good">Returns ok</span>')+(S.dspend===0?'<span class="pill warn">No ad spend reported</span>':'');
+ /* own */
+ var n=S.ck.filter(Boolean).length,C2=2*Math.PI*60;
+ [].forEach.call($('check').querySelectorAll('.ck'),function(b){var i=+b.dataset.i;b.setAttribute('aria-checked',S.ck[i]?'true':'false');b.querySelector('.bx').textContent=S.ck[i]?'✓':''});
+ $('ring').innerHTML='<circle cx="75" cy="75" r="60" fill="none" stroke="#e6e6ea" stroke-width="12"/><circle cx="75" cy="75" r="60" fill="none" stroke="#1f4fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(C2*n/5).toFixed(1)+' '+C2.toFixed(1)+'" transform="rotate(-90 75 75)" style="transition:stroke-dasharray .3s"/><text x="75" y="86" text-anchor="middle" style="font:700 34px -apple-system,sans-serif;fill:#111">'+n+'/5</text>';
+ $('gT').textContent=n===5?'Ready for AGX':(n>=3?'Almost there':'Not yet');
+ var nm=['90+ days of sales','profit after returns','a low return rate','repeat-buy potential','a supplier who can make it to our spec'],miss=nm.filter(function(_,i){return !S.ck[i]});
+ $('gX').textContent=n===5?'It has earned its place. We plan the spec, packaging and refill with the supplier.':'Keep it as a portfolio product. Still missing: '+miss.slice(0,2).join(' and ')+(miss.length>2?' and more':'')+'.';
+ var rf=refillOf(),L=rf[24],maxV=Math.max(L[2],L[1],1)*1.1,W=560,H=270,Lm=54,Rm=14,T=14,B=32,pw=W-Lm-Rm,ph=H-T-B;
+ function X(mm){return Lm+mm/24*pw}function Y(v){return T+ph-(v/maxV)*ph}
+ var g='';for(var i=0;i<=4;i++){var v=maxV/1.1*i/4;g+='<line x1="'+Lm+'" x2="'+(W-Rm)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e7e7ea"/><text x="'+(Lm-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+(v>=1000?Math.round(v/1000)+'K':Math.round(v))+'</text>'}
+ for(var m2=0;m2<=24;m2+=6)g+='<text x="'+X(m2)+'" y="'+(H-10)+'" text-anchor="middle">'+m2+' mo</text>';
+ var l1='M'+rf.map(function(q){return X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)}).join('L'),l2='M'+rf.map(function(q){return X(q[0]).toFixed(1)+' '+Y(q[2]).toFixed(1)}).join('L');
+ g+='<path d="'+l2+'L'+X(24)+' '+Y(0)+'L'+X(0)+' '+Y(0)+'Z" fill="#1f4fff" fill-opacity=".08"/><path d="'+l1+'" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="5 4"/><path d="'+l2+'" fill="none" stroke="#1f4fff" stroke-width="3" stroke-linejoin="round"/><circle cx="'+X(24)+'" cy="'+Y(L[2])+'" r="5" fill="#1f4fff"/><text x="'+(X(24)-8)+'" y="'+(Y(L[2])-10)+'" text-anchor="end" style="fill:#1f4fff;font-weight:700;font-size:13px">'+tk(L[2])+'</text><text x="'+(Lm+8)+'" y="'+(T+14)+'" style="fill:#1f4fff;font-weight:600">Machine + refills</text><text x="'+(Lm+8)+'" y="'+(T+30)+'">Machine only (dashed)</text><rect id="hit" x="'+Lm+'" y="'+T+'" width="'+pw+'" height="'+ph+'" fill="transparent"/>';
+ $('chart').innerHTML=g;
+ var hit=$('hit');hit.addEventListener('mousemove',function(e){var bb=$('chart').getBoundingClientRect(),sx=(e.clientX-bb.left)/bb.width*W,mm=Math.max(0,Math.min(24,Math.round((sx-Lm)/pw*24)));showTip(e,'Month '+mm+': with refills '+tk(rf[mm][2])+', machine only '+tk(rf[mm][1]))});hit.addEventListener('mouseleave',hideTip);
+ $('rNote').innerHTML=L[1]>0?'Refills bring <b>'+tk(L[2]-L[1])+'</b> more, about <b>'+(L[2]/L[1]).toFixed(1)+'×</b> the machine sales alone.':'Refills bring <b>'+tk(L[2])+'</b> on machines sold at no profit.';
+ /* content distribution */
+ var R=reachOf();
+ [].forEach.call($('chs').querySelectorAll('.chb'),function(b){var i=+b.dataset.i;b.setAttribute('aria-pressed',S.ch[i]);b.querySelector('.v').textContent=S.ch[i]?fmt(R.per[i].msgs):'Off'});
+ $('rBig').textContent=fmt(R.ordC);$('rBl').textContent='orders a month · ads only would give '+fmt(R.ordA);
+ var mx=Math.max(R.ordC,R.ordA,1),W3=300;
+ function bar(y,label,a,b,ta){var wa=a/mx*W3,wb=b/mx*W3;return '<text x="0" y="'+(y+14)+'" style="font-weight:600;fill:#111;font-size:12.5px">'+label+'</text><rect data-t="From ads: '+fmt(a)+' orders" x="0" y="'+(y+22)+'" width="'+wa.toFixed(1)+'" height="22" rx="6" fill="#111"/><rect data-t="From free content: '+fmt(b)+' orders" x="'+(wa+3).toFixed(1)+'" y="'+(y+22)+'" width="'+Math.max(wb,0).toFixed(1)+'" height="22" rx="6" fill="#1f4fff"/><text x="'+(wa+wb+12).toFixed(1)+'" y="'+(y+38)+'" style="font-weight:700;fill:#111;font-size:14px">'+fmt(ta)+'</text>'}
+ $('rChart').innerHTML=bar(2,'Ads only',R.ordA,0,R.ordA)+bar(66,'Content + ads',R.paidOrd,R.orgOrd,R.ordC);
+ [].forEach.call($('rChart').querySelectorAll('rect'),function(el){hover(el,el.dataset.t)});
+ var gain=R.ordC-R.ordA;
+ $('rSay').innerHTML=gain>=0?'Free content adds <b>'+fmt(gain)+' orders</b>'+(R.ordA>0?' ('+Math.round(gain/R.ordA*100)+'% more)':'')+'. Cost per order falls from <b>$'+(R.cpoA||0).toFixed(2)+'</b> to <b>$'+(R.cpoC||0).toFixed(2)+'</b>.':'At these numbers content costs more than it brings. Post more, or raise the share of proven ads.';
+ $('rK').innerHTML='<div><b>'+fmt(R.org)+'</b><span>free messages</span></div><div><b>$'+R.cpm.toFixed(2)+'</b><span>per ad message</span></div><div><b style="color:'+(R.profC>=0?'#17894f':'#cf2d23')+'">'+tkS(R.profC)+'</b><span>profit a month</span></div>';
+ [].forEach.call($('loop').querySelectorAll('.lp'),function(b){b.setAttribute('aria-pressed',+b.dataset.i===S.loop)});
+ $('lpd').textContent=LOOP[S.loop][2];
+ /* year */
+ var Y2=yearOf(),SAMy=TAM*S.samPct/100;
+ $('fun').innerHTML=[['1','Find',fmt(Y2.tested),'products tested a year, at $10 each'],['2','Prove',fmt(Y2.winY),'winners found'],['3','Scale',usd(Y2.run),'a month from winners by year end'],['4','Own',String(Y2.agx),'products become our own brand, AGX']].map(function(x,i){return '<div style="display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:14px 0;'+(i?'border-top:1px solid var(--line)':'')+'"><div style="width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700">'+x[0]+'</div><div><div style="font-size:clamp(32px,5vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums">'+x[2]+'</div><div style="font-size:14.5px;color:var(--soft)"><b style="color:var(--ink)">'+x[1]+'</b> · '+x[3]+'</div></div></div>'}).join('');
+ $('hMeter').style.width=Math.min(Y2.pct,100)+'%';
+ $('hNote').innerHTML='By year end the run-rate is <b>'+usd(Y2.run*12)+' a year</b>, or <b>'+Y2.pct.toFixed(1)+'%</b> of Daraz Bangladesh. Even <b>1%</b> of the part of the market we can serve is <b>'+usd(SAMy*0.01)+' a year</b>.';
+ /* finale */
+ $('fg').innerHTML='<div><b>'+usd(Y2.run)+'</b><span>a month by year end</span></div><div><b>'+Y2.pct.toFixed(1)+'%</b><span>of Daraz Bangladesh</span></div><div><b>'+(L[1]>0?(L[2]/L[1]).toFixed(1)+'×':'–')+'</b><span>profit from refills</span></div><div><b>'+Math.round(c.be*100)+'%</b><span>returns a winner survives</span></div>';
+}
+function start(){build();update()}
+if(hot&&hot.ready){hot.ready(function(d){merge(d);start()})}else{start()}
+})();
+</script>
+</body>
+</html>
