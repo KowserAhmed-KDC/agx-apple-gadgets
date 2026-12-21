@@ -177,6 +177,10 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--blue);list-style
 .credit .ln a:hover{background:#e6e9f5}
 .credit .logo{margin-bottom:26px}
 @media (max-width:600px){.cpanel{padding:52px 22px 40px;border-radius:26px}}
+.punch{background:var(--blue2);border-radius:30px;padding:56px 40px;text-align:center}
+.punch p{font-family:var(--serif);font-size:clamp(22px,3.4vw,34px);line-height:1.3;color:#2a2c31;margin:0 auto 14px;max-width:20em}
+.punch .big2{font-size:clamp(34px,6.4vw,66px);line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin:26px auto 0;font-weight:500}
+@media (max-width:600px){.punch{padding:40px 22px}}
 .tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:7px 11px;border-radius:10px;z-index:60;display:none;max-width:260px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:99px;font-size:14.5px;z-index:70;display:none}
 @media (max-width:820px){.two,.hab{grid-template-columns:1fr;gap:26px}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.chs{grid-template-columns:1fr}.loop{grid-template-columns:1fr 1fr}.ph{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}.fg div:nth-child(2){border-right:0}.fg div:nth-child(-n+2){border-bottom:1px solid var(--line)}.tool{padding:24px 20px;border-radius:22px}.hdet{position:static}section.ch{padding-top:100px}.where{display:none}}
@@ -327,6 +331,17 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--blue);list-style
     <details class="rk"><summary>The jump to $22M a month</summary><div class="b">No proven example found. We hold each phase to its gate and read the real numbers every week.</div></details></div></div>
 </section>
 
+<!-- 10 SHIFT -->
+<section class="ch" data-name="10 · The shift" id="c10">
+  <div class="wrap rv"><div class="lab">Chapter 10 · The shift</div><h2 class="t">The world is changing. All of it.</h2>
+  <div class="prose"><p>Look at what happened in only a few years. Things that took a team a week now take an afternoon. The tools get better every month.</p>
+  <p>Some businesses will watch. Others will <b>move first</b>. In a market where most shopping has not moved online yet, moving first is the whole game.</p></div></div>
+  <div class="tool rv"><div class="h">Three moves · tap one</div>
+    <div style="margin-bottom:22px"><div class="seg" role="group" aria-label="Three moves"><button id="sh0">Decide with data and AI</button><button id="sh1">Adopt early</button><button id="sh2">From HRM to HCM</button></div></div>
+    <div id="shBody" aria-live="polite"></div></div>
+  <div class="wide rv" style="margin-top:56px"><div class="punch"><p>The old way manages people as a cost.</p><p>The new way grows people as capital, and gives every one of them AI.</p><p class="big2">That shift can bring millions of dollars.</p></div></div>
+</section>
+
 <!-- FINALE -->
 <section class="finale" data-name="The end">
   <div class="rv"><h2>Many cheap tests. One brand that keeps its customers.</h2>
@@ -366,7 +381,7 @@ function toast(t){var el=$('toast');el.textContent=t;el.style.display='block';cl
 var RATE=122,COUR=150,UNITS=1000,BASECPM=0.30,POSTCOST=4,BASECPC=0.05;
 var CH=[['Facebook pages',1.0],['TikTok',1.6],['YouTube Shorts',1.2]];
 var PRODS=[['Mini car vacuum',1200,350],['Posture belt',900,250],['Blender bottle',1100,320],['Neck massager',2200,800],['Pet water fountain',1800,600]];
-var DEF={tam:0,samPct:45,share:1,sel:0,msgs:62,ask:58,tspend:10,price:1200,landed:350,ret:20,ads:1000,dspend:40,dmsgs:80,ddel:30,dretd:6,ck:[false,false,false,false,false],reorder:50,every:4,rprofit:400,mprofit:300,htest:8,hwin:15,hvol:50000,hgrad:20,ch:[true,true,true],tmode:0,tvis:420,tconv:3,web:30,vconv:4,camp:0,ppw:7,views:2000,mrate:0.3,close:30,rads:1000,proven:50,loop:0,hab:0};
+var DEF={tam:0,samPct:45,share:1,sel:0,msgs:62,ask:58,tspend:10,price:1200,landed:350,ret:20,ads:1000,dspend:40,dmsgs:80,ddel:30,dretd:6,ck:[false,false,false,false,false],reorder:50,every:4,rprofit:400,mprofit:300,htest:8,hwin:15,hvol:50000,hgrad:20,ch:[true,true,true],tmode:0,tvis:420,tconv:3,web:30,vconv:4,camp:0,shift:0,ppw:7,views:2000,mrate:0.3,close:30,rads:1000,proven:50,loop:0,hab:0};
 var S=JSON.parse(JSON.stringify(DEF));
 var hot=window.claude&&window.claude.hot;
 function merge(d){if(!d||typeof d!=='object')return;for(var k in DEF){if(k in d&&typeof d[k]===typeof DEF[k]){if(Array.isArray(DEF[k])){if(Array.isArray(d[k])&&d[k].length===DEF[k].length)S[k]=d[k]}else S[k]=d[k]}}}
@@ -421,6 +436,7 @@ function build(){
  /* market */
  $('tam0').addEventListener('click',function(){S.tam=0;update();save()});$('tam1').addEventListener('click',function(){S.tam=1;update();save()});
  $('tm0').addEventListener('click',function(){S.tmode=0;update();save()});$('tm1').addEventListener('click',function(){S.tmode=1;update();save()});
+ [0,1,2].forEach(function(i){$('sh'+i).addEventListener('click',function(){S.shift=i;update();save()})});
  [0,1,2].forEach(function(i){$('cp'+i).addEventListener('click',function(){S.camp=i;update();save()})});
  /* products */
  $('pchips').innerHTML=PRODS.map(function(p,i){return '<button class="chip" data-i="'+i+'" aria-pressed="false">'+p[0]+'</button>'}).join('');
@@ -533,6 +549,9 @@ function update(){
  $('rK').innerHTML='<div><b>'+fmt(R.org)+'</b><span>free messages</span></div><div><b>'+fmt(R.visits)+'</b><span>website visits from ads</span></div><div><b style="color:'+(R.profC>=0?'#17894f':'#cf2d23')+'">'+tkS(R.profC)+'</b><span>profit a month</span></div>';
  [].forEach.call($('loop').querySelectorAll('.lp'),function(b){b.setAttribute('aria-pressed',+b.dataset.i===S.loop)});
  $('lpd').textContent=LOOP[S.loop][2];
+ var SH=[['Decide with data and AI','Every day we get numbers: cost per message, returns, orders. AI reads them faster than any person can. It spots a video that is starting to work, an ad that is wasting money, a product that is fading. People then decide with facts, not feelings.','In this plan: the daily report, the $10 test, the content loop.'],['Adopt early','New tools give a head start only to those who use them first. Early users learn faster, build their data first, and fix mistakes while they are still cheap. Waiting makes the gap bigger every month.','In this plan: testing many products a year, and turning winners into AGX before others copy them.'],['From HRM to HCM','HRM, Human Resource Management, treats people as a cost to hire, pay and track. HCM, Human Capital Management, treats people as capital to grow: train them, measure what they achieve, and give each one AI tools so that one person can do the work of many.','In this plan: Managers and Representatives who are trained, measured and supported by AI, not only watched.']];
+ [0,1,2].forEach(function(i){$('sh'+i).setAttribute('aria-pressed',S.shift===i)});
+ var sh=SH[S.shift];$('shBody').innerHTML='<div style="font-family:var(--serif);font-size:30px;margin-bottom:10px">'+sh[0]+'</div><p style="margin:0 0 12px;font-size:17px;max-width:62ch">'+sh[1]+'</p><p class="fine" style="margin:0"><b style="color:var(--ink)">'+sh[2]+'</b></p>';
  /* year */
  var Y2=yearOf(),SAMy=TAM*S.samPct/100;
  $('fun').innerHTML=[['1','Find',fmt(Y2.tested),'products tested a year, at $10 each'],['2','Prove',fmt(Y2.winY),'winners found'],['3','Scale',usd(Y2.run),'a month from winners by year end'],['4','Own',String(Y2.agx),'products become our own brand, AGX']].map(function(x,i){return '<div style="display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:14px 0;'+(i?'border-top:1px solid var(--line)':'')+'"><div style="width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700">'+x[0]+'</div><div><div style="font-size:clamp(32px,5vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums">'+x[2]+'</div><div style="font-size:14.5px;color:var(--soft)"><b style="color:var(--ink)">'+x[1]+'</b> · '+x[3]+'</div></div></div>'}).join('');
